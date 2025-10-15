@@ -1,0 +1,22 @@
+image:
+  repository: "ifeanyisam/switch"
+  tag: "latest"
+
+ingress:
+  enabled: true
+  hosts:
+    - host: "dev.switch.local"
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  
+
+replicaCount: 1

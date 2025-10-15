@@ -1,0 +1,28 @@
+image:
+  repository: "ifeanyisam/switch"
+  tag: "latest"
+
+ingress:
+  enabled: true
+  hosts:
+    - host: "switch.local"
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+  
+replicaCount: 3
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70

@@ -1,0 +1,22 @@
+image:
+  repository: "ifeanyisam/switch"
+  tag: "latest"
+
+ingress:
+  enabled: true
+  hosts:
+    - host: "staging.switch.local"
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  
+
+replicaCount: 2
